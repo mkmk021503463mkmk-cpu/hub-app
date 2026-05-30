@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080d1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="AIハブ">
+<title>AI Hub — 共通ルール＆アカウント管理</title>
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#080d1a;--s1:#0e1628;--s2:#141f35;--s3:#1a2a45;
+  --gold:#c9a84c;--gp:rgba(201,168,76,0.1);--gl:rgba(201,168,76,0.25);
+  --green:#1d9e75;--gn:rgba(29,158,117,0.1);--gnl:#5dcaa5;
+  --blue:#4a9eff;--bp:rgba(74,158,255,0.1);
+  --purple:#8b6ab5;--pp:rgba(139,106,181,0.1);
+  --red:#e84b4a;--rp:rgba(232,75,74,0.1);
+  --amber:#e8a838;--ap:rgba(232,168,56,0.1);
+  --text:#e8edf5;--t2:#8a9ab8;--t3:#4a5a78;
+  --bd:rgba(255,255,255,0.06);--r:14px;--rs:8px;
+}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Noto Serif JP',serif;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;
+  background:radial-gradient(ellipse at 15% 15%,rgba(139,106,181,0.07),transparent 50%),
+             radial-gradient(ellipse at 85% 85%,rgba(201,168,76,0.05),transparent 50%);
+  pointer-events:none;z-index:0}
+.app{position:relative;z-index:1;max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+
+/* Header */
+.hdr{padding:52px 20px 16px;text-align:center}
+.hdr-icon{font-size:28px;margin-bottom:8px}
+.hdr h1{font-size:20px;font-weight:300;letter-spacing:0.2em;margin-bottom:4px}
+.hdr p{font-size:11px;color:var(--gold);letter-spacing:0.12em;font-family:'Space Mono',monospace}
+
+/* Tabs */
+.tabs{display:flex;margin:0 20px;border-bottom:1px solid var(--bd);overflow-x:auto}
+.tab{flex-shrink:0;padding:11px 12px;font-size:11px;color:var(--t2);background:none;border:none;
+  cursor:pointer;font-family:'Space Mono',monospace;
+  border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.2s;white-space:nowrap}
+.tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.cnt{flex:1;padding:20px;overflow-y:auto}
+.panel{display:none}.panel.active{display:block}
+
+/* Section */
+.sec{font-size:11px;color:var(--gold);letter-spacing:0.12em;font-family:'Space Mono',monospace;
+  margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.sec::after{content:'';flex:1;height:1px;background:var(--gl)}
+
+/* Cards */
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:14px;margin-bottom:10px}
+
+/* Input */
+.lbl{font-size:11px;color:var(--t2);display:block;margin-bottom:5px;
+  font-family:'Space Mono',monospace;letter-spacing:0.04em}
+.inp{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:var(--rs);
+  background:var(--s2);color:var(--text);font-size:14px;font-family:'Noto Serif JP',serif;
+  transition:border-color 0.2s;margin-bottom:10px}
+.inp:focus{outline:none;border-color:var(--gold)}
+.inp:last-child{margin-bottom:0}
+select.inp{cursor:pointer}
+textarea.inp{resize:none;line-height:1.6}
+
+/* Toggle */
+.tog-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.tog-info .tog-name{font-size:12px;font-weight:500;color:var(--text);font-family:'Space Mono',monospace;margin-bottom:2px}
+.tog-info .tog-desc{font-size:11px;color:var(--t2)}
+.tog{position:relative;width:40px;height:22px;background:var(--t3);border-radius:11px;
+  cursor:pointer;border:none;flex-shrink:0;transition:background 0.2s}
+.tog.on{background:var(--green)}
+.tog::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;
+  border-radius:50%;background:#fff;transition:transform 0.2s}
+.tog.on::after{transform:translateX(18px)}
+
+/* Rule card */
+.rule-card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.rule-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.rule-left{flex:1}
+.rule-name{font-size:12px;font-weight:500;color:var(--text);font-family:'Space Mono',monospace;margin-bottom:3px}
+.rule-cat{font-size:10px;padding:2px 8px;border-radius:100px;border:1px solid var(--bd);
+  color:var(--t2);display:inline-block;margin-bottom:4px}
+.rule-desc{font-size:11px;color:var(--t2);line-height:1.4}
+.rule-strength{display:flex;align-items:center;gap:6px;margin-top:8px}
+.rs-label{font-size:10px;color:var(--t3);font-family:'Space Mono',monospace;width:40px}
+.rs-bar{flex:1;height:4px;background:var(--s3);border-radius:2px;overflow:hidden}
+.rs-fill{height:100%;border-radius:2px;background:var(--gold);transition:width 0.3s}
+input[type=range]{width:100%;accent-color:var(--gold);margin-top:6px}
+
+/* Account card */
+.acc-card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);
+  padding:14px;margin-bottom:10px;position:relative}
+.acc-card.selected{border-color:var(--green);background:var(--gn)}
+.acc-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.acc-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:16px;flex-shrink:0;border:1px solid var(--bd)}
+.acc-info .acc-name{font-size:13px;font-weight:500;color:var(--text)}
+.acc-info .acc-email{font-size:11px;color:var(--t2);font-family:'Space Mono',monospace}
+.acc-badge{font-size:10px;padding:2px 8px;border-radius:100px;
+  border:1px solid var(--bd);color:var(--t2);margin-top:4px;display:inline-block}
+.acc-badge.pro{border-color:rgba(201,168,76,0.4);color:var(--gold)}
+.acc-badge.free{border-color:var(--bd);color:var(--t3)}
+.acc-actions{display:flex;gap:6px;margin-top:8px}
+.acc-btn{flex:1;padding:8px;border-radius:var(--rs);border:1px solid var(--bd);
+  background:none;color:var(--t2);font-size:11px;font-family:'Space Mono',monospace;
+  cursor:pointer;transition:all 0.15s}
+.acc-btn.primary{border-color:var(--green);color:var(--gnl);background:var(--gn)}
+.acc-btn.danger{border-color:rgba(232,75,74,0.3);color:var(--red)}
+.acc-btn:hover{border-color:var(--t2)}
+
+/* Prompt preview */
+.prompt-box{background:var(--s2);border:1px solid var(--bd);border-radius:var(--rs);
+  padding:12px;font-size:12px;color:var(--t2);line-height:1.7;
+  font-family:'Space Mono',monospace;white-space:pre-wrap;margin-bottom:10px;max-height:200px;overflow-y:auto}
+
+/* Buttons */
+.btn{width:100%;padding:13px;border-radius:var(--r);font-size:12px;
+  font-family:'Space Mono',monospace;letter-spacing:0.06em;cursor:pointer;transition:all 0.2s;margin-bottom:8px}
+.btn-gold{border:1px solid var(--gold);background:var(--gp);color:var(--gold)}
+.btn-gold:hover{background:rgba(201,168,76,0.2)}
+.btn-green{border:1px solid var(--green);background:var(--gn);color:var(--gnl)}
+.btn-green:hover{background:rgba(29,158,117,0.2)}
+.btn-blue{border:1px solid var(--blue);background:var(--bp);color:var(--blue)}
+.btn-blue:hover{background:rgba(74,158,255,0.2)}
+.btn-ghost{border:1px dashed var(--bd);background:none;color:var(--t2)}
+.btn-ghost:hover{border-color:var(--t3);color:var(--text)}
+.btn:active{transform:scale(0.98)}
+
+/* Claude連携モーダル風 */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:50;display:none;
+  align-items:flex-end;justify-content:center}
+.overlay.show{display:flex}
+.sheet{background:var(--s1);border-radius:var(--r) var(--r) 0 0;width:100%;max-width:480px;
+  padding:20px;max-height:80vh;overflow-y:auto}
+.sheet-title{font-size:14px;font-weight:500;color:var(--text);margin-bottom:4px;text-align:center}
+.sheet-sub{font-size:11px;color:var(--t2);text-align:center;margin-bottom:16px;font-family:'Space Mono',monospace}
+.sheet-acc{background:var(--s2);border:1px solid var(--bd);border-radius:var(--rs);
+  padding:12px;margin-bottom:8px;cursor:pointer;transition:all 0.15s;
+  display:flex;align-items:center;gap:10px}
+.sheet-acc:hover{border-color:var(--green)}
+.sheet-acc.selected{border-color:var(--green);background:var(--gn)}
+.sheet-acc .sa-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:14px;flex-shrink:0}
+.sheet-acc .sa-info .sa-name{font-size:13px;color:var(--text)}
+.sheet-acc .sa-info .sa-email{font-size:11px;color:var(--t2);font-family:'Space Mono',monospace}
+.sheet-close{width:100%;padding:12px;border:1px solid var(--bd);border-radius:var(--rs);
+  background:none;color:var(--t2);font-family:'Space Mono',monospace;font-size:12px;
+  cursor:pointer;margin-top:8px}
+
+/* Toast */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(16px);
+  background:var(--green);color:#fff;padding:9px 18px;border-radius:100px;
+  font-size:12px;font-family:'Space Mono',monospace;opacity:0;transition:all 0.3s;
+  pointer-events:none;z-index:200;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* App links */
+.app-link{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);
+  padding:14px;margin-bottom:8px;display:flex;align-items:center;gap:12px;cursor:pointer;
+  transition:border-color 0.2s;text-decoration:none}
+.app-link:hover{border-color:var(--t3)}
+.app-icon{font-size:24px;width:40px;height:40px;display:flex;align-items:center;
+  justify-content:center;border-radius:var(--rs);background:var(--s2);flex-shrink:0}
+.app-info .app-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px}
+.app-info .app-desc{font-size:11px;color:var(--t2)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hdr">
+    <div class="hdr-icon">🌐</div>
+    <h1>AI H U B</h1>
+    <p>COMMON RULES & ACCOUNT MANAGER</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-p="rules">AIルール</button>
+    <button class="tab" data-p="accounts">アカウント</button>
+    <button class="tab" data-p="claude">Claude連携</button>
+    <button class="tab" data-p="apps">アプリ一覧</button>
+  </div>
+
+  <div class="cnt">
+
+    <!-- AIルール設定 -->
+    <div class="panel active" id="panel-rules">
+      <div class="sec">基本スタイル</div>
+      <div id="basicRules"></div>
+
+      <div class="sec">詳細ルール</div>
+      <div id="advancedRules"></div>
+
+      <div class="sec">カスタムルール</div>
+      <div id="customRules"></div>
+      <button class="btn btn-ghost" id="addCustomBtn">＋ カスタムルールを追加</button>
+
+      <div class="sec">プロンプトプレビュー</div>
+      <div class="prompt-box" id="promptPreview">（ルールを設定するとここに表示されます）</div>
+      <button class="btn btn-gold" id="saveRulesBtn">✓ ルールを保存</button>
+      <button class="btn btn-ghost" id="copyPromptBtn">📋 プロンプトをコピー</button>
+    </div>
+
+    <!-- アカウント管理 -->
+    <div class="panel" id="panel-accounts">
+      <div class="sec">登録アカウント</div>
+      <div id="accountList"></div>
+      <button class="btn btn-ghost" id="addAccBtn">＋ アカウントを追加</button>
+
+      <div class="card" id="addAccForm" style="display:none;margin-top:10px">
+        <div class="sec">新規アカウント</div>
+        <label class="lbl">表示名</label>
+        <input class="inp" id="accName" placeholder="例：メインアカウント">
+        <label class="lbl">メールアドレス</label>
+        <input class="inp" id="accEmail" type="email" placeholder="example@gmail.com">
+        <label class="lbl">プラン</label>
+        <select class="inp" id="accPlan">
+          <option value="free">Free</option>
+          <option value="pro">Pro</option>
+          <option value="team">Team</option>
+        </select>
+        <label class="lbl">アイコン絵文字</label>
+        <input class="inp" id="accIcon" placeholder="例：🌿" maxlength="2" value="👤">
+        <label class="lbl">メモ（任意）</label>
+        <textarea class="inp" id="accNote" rows="2" placeholder="このアカウントの用途など"></textarea>
+        <button class="btn btn-green" id="saveAccBtn">✓ 保存</button>
+        <button class="btn btn-ghost" id="cancelAccBtn">キャンセル</button>
+      </div>
+    </div>
+
+    <!-- Claude連携 -->
+    <div class="panel" id="panel-claude">
+      <div class="sec">アカウントを選んで開く</div>
+      <div id="claudeAccList"></div>
+
+      <div class="sec" style="margin-top:16px">プロンプト設定</div>
+      <div class="card">
+        <label class="lbl">追加メッセージ（任意）</label>
+        <textarea class="inp" id="claudeMsg" rows="3" placeholder="Claudeへの追加指示があれば入力…"></textarea>
+        <label class="lbl">開くモード</label>
+        <select class="inp" id="claudeMode">
+          <option value="new">新しい会話を開始</option>
+          <option value="continue">既存の会話を継続（手動）</option>
+        </select>
+      </div>
+
+      <div class="sec">現在のAIルール確認</div>
+      <div class="prompt-box" id="claudePromptPreview">（AIルールを設定するとここに表示）</div>
+      <button class="btn btn-blue" id="openClaudeBtn">🤖 選択したアカウントでClaude.aiを開く</button>
+      <button class="btn btn-ghost" id="copyClaudeBtn">📋 プロンプトをコピーして開く</button>
+    </div>
+
+    <!-- アプリ一覧 -->
+    <div class="panel" id="panel-apps">
+      <div class="sec">連携アプリ</div>
+      <div id="appList"></div>
+      <div class="sec" style="margin-top:16px">このハブについて</div>
+      <div class="card">
+        <div style="font-size:13px;color:var(--t2);line-height:1.7">
+          AI Hubは全アプリで共通のAIルールとClaudeアカウントを管理します。<br><br>
+          ルールを一度設定すれば、植物診断・魂の解析・動植物の声など全てのアプリで同じルールが適用されます。<br><br>
+          <span style="color:var(--gold)">共通ルールのコピー方法：</span><br>
+          「プロンプトをコピー」→ 各アプリのClaude連携ボタン押下後に貼り付け
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- アカウント選択シート -->
+<div class="overlay" id="overlay">
+  <div class="sheet">
+    <div class="sheet-title">🤖 Claudeアカウントを選択</div>
+    <div class="sheet-sub">どのアカウントで開きますか？</div>
+    <div id="sheetAccList"></div>
+    <button class="sheet-close" onclick="closeOverlay()">キャンセル</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// === データ ===
+const RULE_CATEGORIES = {
+  basic: {
+    label: '基本スタイル',
+    rules: [
+      {id:'tone_gentle',name:'やさしい・詩的なトーン',desc:'温かく詩的な言葉で答える',default:true,prompt:'優しく詩的な言葉で、深みのある文章で答えてください。'},
+      {id:'tone_scientific',name:'科学的・学術的トーン',desc:'根拠に基づいた正確な表現',default:false,prompt:'科学的・学術的な根拠に基づき、正確な言葉で答えてください。'},
+      {id:'tone_spiritual',name:'スピリチュアルな視点',desc:'魂・業・宇宙的な観点を含む',default:true,prompt:'スピリチュアル・魂的・宇宙的な視点も含めて答えてください。'},
+      {id:'lang_simple',name:'やさしい言葉',desc:'専門用語を避けて誰でもわかりやすく',default:true,prompt:'専門用語を使わず、誰でもわかりやすい言葉で説明してください。'},
+      {id:'lang_deep',name:'深い・哲学的な表現',desc:'本質を突く深みのある言葉で',default:false,prompt:'表面的な説明にとどまらず、本質を突く深い哲学的な表現で答えてください。'}
+    ]
+  },
+  length: {
+    label: '返答の長さ・構造',
+    rules: [
+      {id:'len_short',name:'簡潔に（200字以内）',desc:'要点だけをコンパクトに',default:false,prompt:'200文字以内で簡潔に要点だけ答えてください。'},
+      {id:'len_medium',name:'標準（300〜500字）',desc:'バランスよく詳しく',default:true,prompt:'300〜500文字程度でバランスよく詳しく答えてください。'},
+      {id:'len_long',name:'詳細に（800字以上）',desc:'できるだけ詳しく深く',default:false,prompt:'800文字以上でできるだけ詳しく・深く答えてください。'},
+      {id:'struct_list',name:'箇条書きを使う',desc:'読みやすくリスト形式で',default:false,prompt:'箇条書きやリスト形式を使って読みやすく整理して答えてください。'},
+      {id:'struct_prose',name:'文章形式（箇条書きなし）',desc:'流れるような文章で',default:true,prompt:'箇条書きは使わず、流れるような文章で答えてください。'}
+    ]
+  },
+  perspective: {
+    label: '視点・観点',
+    rules: [
+      {id:'view_eastern',name:'東洋的視点',desc:'陰陽・五行・東洋哲学を含む',default:true,prompt:'陰陽・五行・東洋哲学・九星気学などの東洋的視点も取り入れて答えてください。'},
+      {id:'view_western',name:'西洋占星術視点',desc:'ホロスコープ・惑星を中心に',default:true,prompt:'西洋占星術・ホロスコープ・惑星配置の視点から分析してください。'},
+      {id:'view_past',name:'前世・転生の視点',desc:'魂の歴史・転生を含む',default:true,prompt:'前世・転生・魂の歴史という視点も含めて読み解いてください。'},
+      {id:'view_karma',name:'業・カルマの視点',desc:'因果・業の法則を含む',default:true,prompt:'業・カルマ・因果の法則という観点からも答えてください。'},
+      {id:'view_atlantis',name:'アトランティス・レムリア',desc:'古代文明との接続を含む',default:false,prompt:'アトランティス・レムリアなど古代文明との魂の接続という観点も含めてください。'},
+      {id:'view_starseed',name:'スターシード視点',desc:'宇宙的出自・使命を含む',default:false,prompt:'スターシード・宇宙的出自・星間の使命という視点からも考察してください。'}
+    ]
+  },
+  output: {
+    label: '出力形式',
+    rules: [
+      {id:'out_jp',name:'日本語で答える',desc:'必ず日本語で回答',default:true,prompt:'必ず日本語で答えてください。'},
+      {id:'out_poetic',name:'詩的な締めくくり',desc:'最後に詩的な一文を添える',default:false,prompt:'回答の最後に、内容を象徴する詩的な一文を添えてください。'},
+      {id:'out_question',name:'問いで終わる',desc:'考えを深める問いかけで締める',default:false,prompt:'回答の最後に、読者が自分自身に問いかけるような問いを一つ添えてください。'},
+      {id:'out_summary',name:'冒頭に要約',desc:'最初に3行以内の要約を入れる',default:false,prompt:'回答の冒頭に3行以内の要約を入れてから、詳しく説明してください。'},
+      {id:'out_emoji',name:'絵文字を使う',desc:'適度に絵文字で読みやすく',default:false,prompt:'適度に絵文字を使って読みやすく表現してください。'}
+    ]
+  },
+  special: {
+    label: '特殊ルール',
+    rules: [
+      {id:'sp_honest',name:'確信のないことは言わない',desc:'不確かな場合は正直に伝える',default:true,prompt:'確信が持てないことについては、正直にその旨を伝えてから答えてください。'},
+      {id:'sp_nuance',name:'ニュアンスを大切に',desc:'断言せず可能性として伝える',default:true,prompt:'断言するのではなく「〜の可能性があります」「〜と読めます」などニュアンスを大切に伝えてください。'},
+      {id:'sp_personal',name:'個人的な洞察を含める',desc:'一般論だけでなく個別の洞察を',default:true,prompt:'一般的な説明だけでなく、この人物・状況に特有の個別の洞察を含めてください。'},
+      {id:'sp_actionable',name:'実践的なアドバイス',desc:'具体的に何をすべきか提案',default:false,prompt:'理論的な説明だけでなく、具体的に何ができるかという実践的なアドバイスも含めてください。'},
+      {id:'sp_compassion',name:'慈悲・共感を込めて',desc:'批判せず温かく受け止めて',default:true,prompt:'批判や否定をせず、慈悲と共感を込めた温かい言葉で答えてください。'}
+    ]
+  }
+};
+
+// ストレージ
+let rules = JSON.parse(localStorage.getItem('hubRules') || 'null') || initDefaultRules();
+let customRules = JSON.parse(localStorage.getItem('hubCustomRules') || '[]');
+let accounts = JSON.parse(localStorage.getItem('hubAccounts') || '[]');
+let selectedAccId = localStorage.getItem('hubSelectedAcc') || null;
+
+function initDefaultRules() {
+  const r = {};
+  Object.values(RULE_CATEGORIES).forEach(cat => {
+    cat.rules.forEach(rule => { r[rule.id] = {enabled: rule.default, strength: 80, prompt: rule.prompt}; });
+  });
+  return r;
+}
+
+// === タブ切り替え ===
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById('panel-' + t.dataset.p).classList.add('active');
+    if(t.dataset.p === 'accounts') renderAccounts();
+    if(t.dataset.p === 'claude') renderClaudePanel();
+    if(t.dataset.p === 'apps') renderApps();
+  });
+});
+
+// === AIルール ===
+function renderRuleSection(containerId, categoryKey) {
+  const cat = RULE_CATEGORIES[categoryKey];
+  const container = document.getElementById(containerId);
+  cat.rules.forEach(rule => {
+    if(!rules[rule.id]) rules[rule.id] = {enabled: rule.default, strength: 80, prompt: rule.prompt};
+    const r = rules[rule.id];
+    const div = document.createElement('div');
+    div.className = 'rule-card';
+    div.innerHTML = `
+      <div class="rule-top">
+        <div class="rule-left">
+          <div class="rule-name">${rule.name}</div>
+          <div class="rule-cat">${cat.label}</div>
+          <div class="rule-desc">${rule.desc}</div>
+        </div>
+        <button class="tog ${r.enabled?'on':''}" data-rid="${rule.id}" aria-label="オン/オフ"></button>
+      </div>
+      <div class="rule-strength" style="display:${r.enabled?'flex':'none'}" data-sid="${rule.id}">
+        <span class="rs-label">強度</span>
+        <div class="rs-bar"><div class="rs-fill" style="width:${r.strength}%"></div></div>
+        <input type="range" min="10" max="100" value="${r.strength}" data-rid="${rule.id}" style="margin-top:4px">
+      </div>`;
+    container.appendChild(div);
+    div.querySelector('.tog').addEventListener('click', btn => {
+      const rid = btn.target.dataset.rid;
+      rules[rid].enabled = !rules[rid].enabled;
+      btn.target.classList.toggle('on');
+      div.querySelector(`[data-sid="${rid}"]`).style.display = rules[rid].enabled ? 'flex' : 'none';
+      updatePromptPreview();
+    });
+    div.querySelector('input[type=range]').addEventListener('input', e => {
+      const rid = e.target.dataset.rid;
+      rules[rid].strength = parseInt(e.target.value);
+      div.querySelector(`[data-sid="${rid}"] .rs-fill`).style.width = e.target.value + '%';
+      updatePromptPreview();
+    });
+  });
+}
+
+function renderBasicRules() {
+  const container = document.getElementById('basicRules');
+  container.innerHTML = '';
+  ['basic','length'].forEach(k => renderRuleSection('basicRules', k));
+}
+
+function renderAdvancedRules() {
+  const container = document.getElementById('advancedRules');
+  container.innerHTML = '';
+  ['perspective','output','special'].forEach(k => renderRuleSection('advancedRules', k));
+}
+
+function renderCustomRules() {
+  const container = document.getElementById('customRules');
+  container.innerHTML = '';
+  customRules.forEach((r, i) => {
+    const div = document.createElement('div');
+    div.className = 'rule-card';
+    div.innerHTML = `
+      <div class="rule-top">
+        <div class="rule-left">
+          <input class="inp" value="${r.name}" placeholder="ルール名" style="margin-bottom:6px">
+          <textarea class="inp" rows="2" placeholder="Claudeへの指示を入力…">${r.prompt}</textarea>
+        </div>
+        <button class="tog ${r.enabled?'on':''}" data-ci="${i}" aria-label="オン/オフ" style="margin-left:8px;margin-top:4px"></button>
+      </div>
+      <button style="font-size:11px;color:var(--red);background:none;border:none;cursor:pointer;padding:4px 0;font-family:'Space Mono',monospace" data-del="${i}">✕ 削除</button>`;
+    container.appendChild(div);
+    div.querySelector('.tog').addEventListener('click', btn => {
+      customRules[+btn.target.dataset.ci].enabled = !customRules[+btn.target.dataset.ci].enabled;
+      btn.target.classList.toggle('on');
+      updatePromptPreview();
+    });
+    div.querySelector('input').addEventListener('input', e => { customRules[i].name = e.target.value; });
+    div.querySelector('textarea').addEventListener('input', e => { customRules[i].prompt = e.target.value; updatePromptPreview(); });
+    div.querySelector('[data-del]').addEventListener('click', () => { customRules.splice(i,1); renderCustomRules(); updatePromptPreview(); });
+  });
+}
+
+function updatePromptPreview() {
+  const lines = [];
+  Object.entries(rules).forEach(([id, r]) => {
+    if(r.enabled && r.prompt) {
+      const strength = r.strength > 70 ? '' : r.strength > 40 ? '（やや）' : '（軽く）';
+      lines.push(strength + r.prompt);
+    }
+  });
+  customRules.forEach(r => { if(r.enabled && r.prompt) lines.push(r.prompt); });
+  const preview = lines.length > 0 ? lines.join('
+') : '（有効なルールがありません）';
+  document.getElementById('promptPreview').textContent = preview;
+  const cp = document.getElementById('claudePromptPreview');
+  if(cp) cp.textContent = preview;
+}
+
+document.getElementById('addCustomBtn').addEventListener('click', () => {
+  customRules.push({name:'カスタムルール', prompt:'', enabled:true});
+  renderCustomRules();
+  updatePromptPreview();
+});
+
+document.getElementById('saveRulesBtn').addEventListener('click', () => {
+  localStorage.setItem('hubRules', JSON.stringify(rules));
+  localStorage.setItem('hubCustomRules', JSON.stringify(customRules));
+  showToast('✓ ルールを保存しました');
+});
+
+document.getElementById('copyPromptBtn').addEventListener('click', () => {
+  const text = document.getElementById('promptPreview').textContent;
+  navigator.clipboard.writeText(text).then(() => showToast('📋 コピーしました'));
+});
+
+// === アカウント ===
+function renderAccounts() {
+  const list = document.getElementById('accountList');
+  if(accounts.length === 0) {
+    list.innerHTML = '<div class="card" style="text-align:center;color:var(--t3);font-size:13px">アカウントが登録されていません</div>';
+    return;
+  }
+  list.innerHTML = accounts.map((a,i) => `
+    <div class="acc-card ${a.id === selectedAccId ? 'selected' : ''}" >
+      <div class="acc-top">
+        <div class="acc-avatar" style="background:var(--s2)">${a.icon||'👤'}</div>
+        <div class="acc-info">
+          <div class="acc-name">${a.name}</div>
+          <div class="acc-email">${a.email}</div>
+          <span class="acc-badge ${a.plan==='pro'||a.plan==='team'?'pro':'free'}">${a.plan?.toUpperCase()||'FREE'}</span>
+        </div>
+      </div>
+      ${a.note ? `<div style="font-size:12px;color:var(--t2);margin-bottom:8px">${a.note}</div>` : ''}
+      <div class="acc-actions">
+        <button class="acc-btn primary" onclick="selectAccount('${a.id}')">✓ メインに設定</button>
+        <button class="acc-btn" onclick="openClaude('${a.id}')">🤖 開く</button>
+        <button class="acc-btn danger" onclick="deleteAccount(${i})">✕</button>
+      </div>
+    </div>`).join('');
+}
+
+document.getElementById('addAccBtn').addEventListener('click', () => {
+  const form = document.getElementById('addAccForm');
+  form.style.display = form.style.display === 'none' ? 'block' : 'none';
+});
+document.getElementById('cancelAccBtn').addEventListener('click', () => {
+  document.getElementById('addAccForm').style.display = 'none';
+});
+document.getElementById('saveAccBtn').addEventListener('click', () => {
+  const name = document.getElementById('accName').value;
+  const email = document.getElementById('accEmail').value;
+  if(!name || !email) { showToast('名前とメールを入力してください'); return; }
+  const acc = {
+    id: 'acc_' + Date.now(),
+    name, email,
+    plan: document.getElementById('accPlan').value,
+    icon: document.getElementById('accIcon').value || '👤',
+    note: document.getElementById('accNote').value
+  };
+  accounts.push(acc);
+  if(accounts.length === 1) selectedAccId = acc.id;
+  localStorage.setItem('hubAccounts', JSON.stringify(accounts));
+  localStorage.setItem('hubSelectedAcc', selectedAccId);
+  document.getElementById('addAccForm').style.display = 'none';
+  ['accName','accEmail','accNote'].forEach(id => document.getElementById(id).value = '');
+  renderAccounts();
+  showToast('✓ アカウントを追加しました');
+});
+
+function selectAccount(id) {
+  selectedAccId = id;
+  localStorage.setItem('hubSelectedAcc', id);
+  renderAccounts();
+  showToast('✓ メインアカウントを変更しました');
+}
+
+function deleteAccount(i) {
+  accounts.splice(i, 1);
+  localStorage.setItem('hubAccounts', JSON.stringify(accounts));
+  if(selectedAccId === accounts[i]?.id) selectedAccId = accounts[0]?.id || null;
+  renderAccounts();
+  showToast('削除しました');
+}
+
+function openClaude(accId) {
+  const acc = accounts.find(a => a.id === accId);
+  if(!acc) return;
+  const msg = document.getElementById('claudeMsg')?.value || '';
+  const rules_text = document.getElementById('claudePromptPreview')?.textContent || '';
+  const full = [rules_text !== '（有効なルールがありません）' && rules_text !== '（AIルールを設定するとここに表示）' ? rules_text : '', msg].filter(Boolean).join('
+
+');
+  if(full) navigator.clipboard.writeText(full).catch(()=>{});
+  showToast(`${acc.icon} ${acc.name} でClaude.aiを開きます`);
+  setTimeout(() => window.open('https://claude.ai', '_blank'), 800);
+}
+
+// === Claude連携パネル ===
+function renderClaudePanel() {
+  const list = document.getElementById('claudeAccList');
+  if(accounts.length === 0) {
+    list.innerHTML = `<div class="card" style="text-align:center;color:var(--t3);font-size:13px;padding:20px">
+      アカウントが未登録です<br>
+      <button class="btn btn-ghost" style="margin-top:10px;width:auto;padding:8px 16px" onclick="switchTab('accounts')">
+        → アカウントを追加する
+      </button>
+    </div>`;
+  } else {
+    list.innerHTML = accounts.map(a => `
+      <div class="sheet-acc ${a.id===selectedAccId?'selected':''}" onclick="selectAccount('${a.id}');renderClaudePanel()">
+        <div class="sa-avatar" style="background:var(--s2)">${a.icon||'👤'}</div>
+        <div class="sa-info">
+          <div class="sa-name">${a.name} ${a.id===selectedAccId?'<span style="color:var(--gnl);font-size:10px;font-family:Space Mono,monospace">● 選択中</span>':''}</div>
+          <div class="sa-email">${a.email}</div>
+        </div>
+      </div>`).join('');
+  }
+  updatePromptPreview();
+}
+
+document.getElementById('openClaudeBtn').addEventListener('click', () => {
+  if(!selectedAccId && accounts.length > 0) {
+    showOverlay();
+    return;
+  }
+  const acc = accounts.find(a => a.id === selectedAccId);
+  if(acc) openClaude(acc.id);
+  else {
+    navigator.clipboard.writeText(document.getElementById('claudePromptPreview').textContent).catch(()=>{});
+    showToast('プロンプトをコピーしました');
+    setTimeout(() => window.open('https://claude.ai', '_blank'), 800);
+  }
+});
+
+document.getElementById('copyClaudeBtn').addEventListener('click', () => {
+  const text = document.getElementById('claudePromptPreview').textContent;
+  const msg = document.getElementById('claudeMsg').value;
+  const full = [text, msg].filter(t => t && t !== '（AIルールを設定するとここに表示）').join('
+
+');
+  navigator.clipboard.writeText(full).then(() => {
+    showToast('📋 コピー完了！Claude.aiに貼り付けてください');
+    setTimeout(() => window.open('https://claude.ai', '_blank'), 1000);
+  });
+});
+
+// === オーバーレイ（アカウント選択） ===
+function showOverlay() {
+  const list = document.getElementById('sheetAccList');
+  list.innerHTML = accounts.map(a => `
+    <div class="sheet-acc ${a.id===selectedAccId?'selected':''}" onclick="selectAndOpen('${a.id}')">
+      <div class="sa-avatar" style="background:var(--s2)">${a.icon||'👤'}</div>
+      <div class="sa-info">
+        <div class="sa-name">${a.name}</div>
+        <div class="sa-email">${a.email}</div>
+      </div>
+    </div>`).join('');
+  document.getElementById('overlay').classList.add('show');
+}
+
+function closeOverlay() {
+  document.getElementById('overlay').classList.remove('show');
+}
+
+function selectAndOpen(id) {
+  selectAccount(id);
+  closeOverlay();
+  setTimeout(() => openClaude(id), 300);
+}
+
+document.getElementById('overlay').addEventListener('click', e => {
+  if(e.target === e.currentTarget) closeOverlay();
+});
+
+// === アプリ一覧 ===
+const APPS = [
+  {name:'植物の声を聴く',desc:'写真から植物の状態をAIが読み解く',icon:'🌿',url:'../plant-app/'},
+  {name:'動植物の声データ化',desc:'音声・色・状態から声を言語化',icon:'🎵',url:'../voice-app/'},
+  {name:'魂の解析',desc:'星図・生年月日から魂の人物像を読む',icon:'✨',url:'../soul-app/'},
+  {name:'AI診断ツール',desc:'AIルール設定付き植物診断',icon:'🌱',url:'../ai-rules-app/'}
+];
+
+function renderApps() {
+  const list = document.getElementById('appList');
+  list.innerHTML = APPS.map(a => `
+    <div class="app-link" onclick="window.open('${a.url}','_blank')">
+      <div class="app-icon">${a.icon}</div>
+      <div class="app-info">
+        <div class="app-name">${a.name}</div>
+        <div class="app-desc">${a.desc}</div>
+      </div>
+    </div>`).join('');
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
+  document.querySelector(`.tab[data-p="${name}"]`).classList.add('active');
+  document.getElementById('panel-' + name).classList.add('active');
+  if(name === 'accounts') renderAccounts();
+}
+
+// Toast
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// 初期化
+renderBasicRules();
+renderAdvancedRules();
+renderCustomRules();
+updatePromptPreview();
+</script>
+<script>
+const _m={name:'AI Hub',short_name:'AI Hub',start_url:'./index.html',
+  display:'standalone',background_color:'#080d1a',theme_color:'#080d1a',
+  icons:[
+    {src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAGPklEQVR4nO3bP3IURxjG4Q+XYylySOkCDhS4HPsEOFOCSTiAMk5BxgGcGBIydALHFIECLkAROoILyIGri2E8szu70/39/T2xStrted/+enZWIgAAAAAAAAAAAAAAAAAAAAAAAAAAAO49sn4B2V3e3jzs/R1fXr3lOg3CwnbQI+Tnohz7sHhnsAz8MRTiNCzWRp5Dv4YyHMcCHRAx9GsowzIWRUSevX+zKeh3r9+NfindXFxfbfq5z89fls5A2Te/NfRrPJZha+jXVCxDqTe8N/RrLMuwN/RrqpShxJscFfw5zSKMCv5c9iL8YP0CRtMKv4jIkz9+V/k7WuEXEXn854s0HwQsSdtuzeAvGTENNIO/JOM0SDkBrMMv0n8aWIdfJOc0SFcAD+FvepXAQ/ibbCVIM9I8BX/JOUciT8FfkuFIlGICeA+/yOnTwHv4RXJMg/AFiBD+ZmsJIoS/iV6C0AWIFP7mWAkihb+JXILQBQD2CluAiLt/szYFIu7+TdQpELIAkcPfzEsQOfxNxBKEK0CG8DetBBnC30QrQagCZAp/kyn8TaQShClApv/OqiDK9QpRgMvbmwetb1pq+vvjvfVLGObi+ipECdwXgPDHFaEErgvgffGwjefr6LYAbdHY/WNrN/leS+CyAF4XC/t4vK4uC9Cw++fg+aNedwXwuEugH2/X11UBpovD7p/LdAp4KoGbAnhaFIzn5Xq7KcAUu39OHu8FXBTAy24AXR6uu3kB5ovA7p/bfApYl8C0ANZvHj5Y5sB8Akyx+9fg6V7ArADs/piyyoOrCQBoMynAUts5/tSydAyymALqBeDog0O088ERCKWpFmCt3Rx/alr7NEhzCjABUJpaATj74xRaeTGfABx/arN+KGZeAMCSSgE4/uAcGrlhAqC04QU41GLO/xA5fB8wegowAVAaBUBpQwvAzS96GJkjswnA+R9TVs8DOAKhtGEF4PiDnkbliQmA0igAShtSgGPjihtgLDl2IzziGMQEQGkUAKVRAJTWvQB8/ImReueLCYDSKABKowAoTb0APAPAIdpfimMCoDQKgNK6FoCPQKGhZ86YACiNAqA0CoDSKABKowAojQKgNAqA0n60fgGZ/XP3odvv+unJL91+F75hAqA0CoDSKABKowAojQKgNAqA0igASqMAKK1rAb68evuo5+8DlvTMGRMApVEAlKZegLvX77T/5HC//Xxt/RLS+Hr/SfXvMQFQGgVAaRQApXUvAB+FYqTe+WICoDQKgNIoAEobUoBj5zSeBWDJsWcAI+4vmQAojQKgtGEF4ONQ9DQqT0wAlGZWAG6EMaX9JbhmaAE4BqGHkTniCITSKABKG16AQ+OL+wCIHD7/jz5GMwFQmkoBuBnGOTRywwRAaeYF4D6gNqvP/xu1AnAMwim08mI+AQBLqgVYazXHoJrWjj+apwUmAEpTLwD3AjhEOx8mE2DpTWY8BmHd0vHHYnPkCITSzArAUQhTVnlwNQE4BtVg/fBryrQATAGI2ObAfALM3zxTILf57m+9CZoXQMR+EWDDw3V3UYA5pkBOns7+jZsCeNgNoMfL9XZTAJHvF4UpkMt09/cSfhFnBRDxtTjoz9v1dVeAKaZADh7P/o3LAnjbJdCHx+vqsgAi3xaLKRBb2/09hl/EcQFE/C4aTuP5OrougMh/i8cUiOnr/SfX4RcJUAARShBRhPCLBCmAiO8xiv+Lcr3CFEBE5K9fn4ZY1Oo+P38Z5jqFKoAIJfAuUvhFAhZAhBJ4FS38IkELIEIJvIkYfpHABQB6CNnaqWfv3zxYv4ZTbPk49+L6SuGV9BN19xdJMAEiHYW2Psvw/OWxucjhF0lQAJEYJTj1QV6EEkQPv0iCI9CctyNRjyfY3o5EGYLfpJgAU56mQa+vb3iaBpnCL5KwACI+StD7u0seSpAt/CIJj0Bz2kcijS/taR+JMga/STkBpjSngdY3VjWnQebwixSYAFOjpoHlV7VHTYPswW9KvMkle8vg8f8T9pahSuinyr3hJVvL4DH0a7aWoWLop0q/+WMub29cPVPYI8o/qGhjUTaKWAZCfxwLdAbPZSD0p2GxOrAsBIHfh8UbrEc5CDkAAAAAAAAAAAAAAAAAAAAAAAAAAP8CVkkydP7yN5cAAAAASUVORK5CYII=',sizes:'192x192',type:'image/png',purpose:'any maskable'},
+    {src:'data:image/png;base64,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',sizes:'512x512',type:'image/png',purpose:'any maskable'}
+  ]};
+const _b=new Blob([JSON.stringify(_m)],{type:'application/json'});
+const _l=document.createElement('link');_l.rel='manifest';_l.href=URL.createObjectURL(_b);
+document.head.appendChild(_l);
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
+</body>
+</html>
